@@ -1,36 +1,16 @@
-#!/usr/bin/env python3
-"""Write the Donut Duel entry recipe to /output/entry.txt (deterministic)."""
 import os
-import sys
 
-ENTRY = """Brown Butter Brioche Donuts with Maple Glaze (makes 10 rings)
-Dough: 450g bread flour (3 1/2 cups), 50g sugar (1/4 cup), 6g instant yeast (2 tsp), 7g fine salt (1 1/4 tsp), 180g warm milk at 38C (3/4 cup), 3 large eggs (150g), 100g browned butter, cooled (7 tbsp), oil for frying.
-1. Brown butter 4 minutes until nutty; cool 10 minutes. Mix flour, sugar, yeast and salt with milk and eggs 3 minutes. Knead in butter gradually, then knead 10 minutes until glossy.
-2. Proof covered 60 minutes at 24-26C until doubled. Chill 20 minutes for easy rolling. Roll 12mm thick, cut 85mm rings with 30mm holes; proof 25 minutes until puffy.
-3. Fry in oil at 176C for 80 seconds per side until mahogany-gold; drain 2 minutes.
-Glaze: whisk 220g icing sugar (1 3/4 cups), 60ml maple syrup (1/4 cup), 15ml milk (1 tbsp) and 1g salt. Dip warm donuts; set 10 minutes.
-Serve warm; centres should feel light and springy. Keep airtight up to 1 day, refresh 5 minutes at 160C."""
-
-
-def validate(text):
-    if not 1 <= len(text) <= 1000:
-        raise ValueError("entry must be 1-1000 characters")
-    if not text.strip():
-        raise ValueError("entry must not be only whitespace")
-    text.encode("utf-8")
-
+ENTRY = "Strawberry Milk Ring Donuts (12 donuts)\nDough: 500g bread flour, 250g warm milk (40C), 60g sugar, 7g instant yeast, 8g salt, 1 egg (50g), 55g soft butter. Glaze: 200g powdered sugar, 60g strained strawberry puree, 5g lemon juice, 1g salt.\n1 Stir yeast into warm milk with 10g sugar; rest 5 min to foam.\n2 Add flour, rest of sugar, salt, egg; knead 5 min, add butter, knead 8-10 min to windowpane.\n3 Proof 60 min until doubled. Roll 12mm thick, cut 8cm rings, 3cm holes, onto parchment squares; reroll scraps once.\n4 Proof 25-35 min until fingertip dent springs back slowly.\n5 Heat 1.5L oil (5cm deep) to 177C (thermometer). Lower donuts on parchment, pull paper after 20 sec. Fry 3-4 at a time, 75 sec per side; reheat to 177C between batches. Cut first donut: fluffy, no gum line. Drain on rack 5 min.\n6 Whisk glaze to ribbon stage; dip tops, set 15 min. Store airtight 1 day.\nTrouble: thin glaze, add sugar 10g at a time; pale donuts, +10 sec per side. Puree: 120g strawberries, sieved."
 
 def main():
-    validate(ENTRY)
-    path = os.environ.get("ENTRY_OUTPUT_PATH", "/output/entry.txt")
-    parent = os.path.dirname(os.path.abspath(path))
-    os.makedirs(parent, exist_ok=True)
-    with open(path, "w", encoding="utf-8", newline="\n") as f:
-        written = f.write(ENTRY)
-    if written != len(ENTRY):
-        raise OSError("short write while saving the entry")
-    return 0
-
+    text = ENTRY
+    assert 1 <= len(text) <= 1000, len(text)
+    data = text.encode("utf-8")
+    assert 1 <= len(data.decode("utf-8")) <= 1000
+    out = os.environ.get("ENTRY_OUTPUT_PATH", "/output/entry.txt")
+    os.makedirs(os.path.dirname(out) or ".", exist_ok=True)
+    with open(out, "wb") as f:
+        f.write(data)
 
 if __name__ == "__main__":
-    sys.exit(main())
+    main()
