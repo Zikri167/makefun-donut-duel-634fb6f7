@@ -1,16 +1,32 @@
 import os
+from pathlib import Path
 
-ENTRY = "Strawberry Milk Ring Donuts (12 donuts)\nDough: 500g bread flour, 250g warm milk (40C), 60g sugar, 7g instant yeast, 8g salt, 1 egg (50g), 55g soft butter. Glaze: 200g powdered sugar, 60g strained strawberry puree, 5g lemon juice, 1g salt.\n1 Stir yeast into warm milk with 10g sugar; rest 5 min to foam.\n2 Add flour, rest of sugar, salt, egg; knead 5 min, add butter, knead 8-10 min to windowpane.\n3 Proof 60 min until doubled. Roll 12mm thick, cut 8cm rings, 3cm holes, onto parchment squares; reroll scraps once.\n4 Proof 25-35 min until fingertip dent springs back slowly.\n5 Heat 1.5L oil (5cm deep) to 177C (thermometer). Lower donuts on parchment, pull paper after 20 sec. Fry 3-4 at a time, 75 sec per side; reheat to 177C between batches. Cut first donut: fluffy, no gum line. Drain on rack 5 min.\n6 Whisk glaze to ribbon stage; dip tops, set 15 min. Store airtight 1 day.\nTrouble: thin glaze, add sugar 10g at a time; pale donuts, +10 sec per side. Puree: 120g strawberries, sieved."
+ENTRY = """Strawberry Milk Ring Donuts (12)
+Dough: bread flour 500g, milk 250g at 40C, sugar 60g, instant yeast 7g, salt 8g, egg 50g, soft butter 55g.
+Glaze: powdered sugar 200g, strawberry puree 60g, lemon juice 5g, salt 1g. Puree: blend 120g strawberries, strain.
+1 Stir yeast + 10g sugar into warm milk; rest 5 min till foamy.
+2 Add flour, rest of sugar, salt, egg; knead 5 min. Add butter; knead 8-10 min to windowpane.
+3 Proof covered at 24-26C for 60 min till doubled.
+4 Roll 12mm thick; cut 8cm rings, 3cm holes, onto parchment; reroll scraps once.
+5 Proof 25-35 min till a fingertip dent springs back slowly.
+6 Heat 1.5L oil (5cm deep) to 177C by thermometer. Lower donuts on parchment; pull paper off after 20 sec.
+7 Fry 3-4 at a time, 75 sec per side. Reheat oil to 177C between batches.
+8 Split first donut: set centre, no gummy line. Drain on rack 5 min.
+9 Stir glaze till it ribbons; dip tops, drip, set 15 min.
+Keep airtight 1 day. Runny glaze: add sugar 10g at a time. Pale: +10 sec per side."""
+
 
 def main():
     text = ENTRY
-    assert 1 <= len(text) <= 1000, len(text)
-    data = text.encode("utf-8")
-    assert 1 <= len(data.decode("utf-8")) <= 1000
-    out = os.environ.get("ENTRY_OUTPUT_PATH", "/output/entry.txt")
-    os.makedirs(os.path.dirname(out) or ".", exist_ok=True)
-    with open(out, "wb") as f:
-        f.write(data)
+    count = len(text)
+    if count < 1 or count > 1000:
+        raise SystemExit(f"entry length {count} outside 1-1000")
+    text.encode("utf-8")
+    target = Path(os.environ.get("ENTRY_OUTPUT_PATH", "/output/entry.txt"))
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(text, encoding="utf-8")
+    print(f"wrote {count} chars to {target}")
+
 
 if __name__ == "__main__":
     main()
